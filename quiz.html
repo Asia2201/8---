@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тести (16 питань) — Підсумкова робота «Алгоритми та програми» (8 клас)</title>
+    <link rel="stylesheet" href="styles.css">
+    
+</head>
+<body>
+    <header class="top-bar">
+        <div class="top-bar-inner">
+            <div class="brand">
+                <span class="brand-badge">8 КЛАС • PYTHON</span>
+                <span class="brand-title">Алгоритми та програми</span>
+            </div>
+            <div class="status-widgets">
+                <div class="status-pill" title="Учень">
+                    <span>Учень:</span>
+                    <strong id="header-student-info">Не вказано</strong>
+                </div>
+                <div class="status-pill" title="Набрані бали">
+                    <span>Результат:</span>
+                    <strong id="header-score-info">0 / 36 б. (0 / 12)</strong>
+                </div>
+                <div class="status-pill timer-pill" title="Час роботи">
+                    <span>Час:</span>
+                    <span id="header-timer">00:00</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav class="nav-bar" aria-label="Навігація по сторінках">
+        <div class="nav-steps">
+            <a href="index.html" class="nav-btn "><span class="step-num">1</span> ПІБ учня та клас</a>
+            <a href="practice.html" class="nav-btn "><span class="step-num">2</span> Практичні завдання (5)</a>
+            <a href="quiz.html" class="nav-btn active"><span class="step-num">3</span> Тести (16 питань)</a>
+            <a href="report.html" class="nav-btn "><span class="step-num">4</span> Звіт та PDF</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        
+<div class="card">
+    <h1>Сторінка 3. Тестові завдання (16 питань)</h1>
+    <p>Тест містить три типи завдань: 10 питань із вибором однієї правильної відповіді, 3 завдання на встановлення відповідності та 3 завдання з відкритою відповіддю. Максимальна оцінка за тест — <strong>21 бал</strong>.</p>
+
+    <div id="quiz-result-banner" class="feedback-msg"></div>
+
+    <div class="quiz-section-title">Частина А. Завдання з вибором однієї правильної відповіді (10 питань × 1 бал = 10 балів)</div>
+    <div id="quiz-single-container"></div>
+
+    <div class="quiz-section-title">Частина Б. Завдання на встановлення відповідності (3 питання × 2 бали = 6 балів)</div>
+    <div id="quiz-match-container"></div>
+
+    <div class="quiz-section-title">Частина В. Завдання з відкритою відповіддю (3 питання = 5 балів)</div>
+    <div id="quiz-open-container"></div>
+
+    <div style="margin-top: 1.75rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+        <button type="button" id="quiz-submit-btn" class="btn btn-accent">Завершити тест та перевірити</button>
+        <button type="button" id="quiz-retry-btn" class="btn btn-outline" style="display:none;">Пройти тест повторно</button>
+    </div>
+
+    <div class="page-footer-nav">
+        <a href="practice.html" class="btn btn-outline">← Назад: Практичні завдання</a>
+        <a href="report.html" class="btn btn-accent">Далі: Переглянути звіт та PDF →</a>
+    </div>
+</div>
+
+    </main>
+
+    <footer class="site-footer">
+        Інформатика 8 клас • Підсумкова робота з теми «Алгоритми та програми» (Python) • 36 балів = 12 шкільних балів
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            initHeaderAndTimer(3);
+            initQuizPage();
+        });
+    </script>
+</body>
+</html>

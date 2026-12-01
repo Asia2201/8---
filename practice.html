@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Практичні завдання (5) — Підсумкова робота «Алгоритми та програми» (8 клас)</title>
+    <link rel="stylesheet" href="styles.css">
+    
+</head>
+<body>
+    <header class="top-bar">
+        <div class="top-bar-inner">
+            <div class="brand">
+                <span class="brand-badge">8 КЛАС • PYTHON</span>
+                <span class="brand-title">Алгоритми та програми</span>
+            </div>
+            <div class="status-widgets">
+                <div class="status-pill" title="Учень">
+                    <span>Учень:</span>
+                    <strong id="header-student-info">Не вказано</strong>
+                </div>
+                <div class="status-pill" title="Набрані бали">
+                    <span>Результат:</span>
+                    <strong id="header-score-info">0 / 36 б. (0 / 12)</strong>
+                </div>
+                <div class="status-pill timer-pill" title="Час роботи">
+                    <span>Час:</span>
+                    <span id="header-timer">00:00</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav class="nav-bar" aria-label="Навігація по сторінках">
+        <div class="nav-steps">
+            <a href="index.html" class="nav-btn "><span class="step-num">1</span> ПІБ учня та клас</a>
+            <a href="practice.html" class="nav-btn active"><span class="step-num">2</span> Практичні завдання (5)</a>
+            <a href="quiz.html" class="nav-btn "><span class="step-num">3</span> Тести (16 питань)</a>
+            <a href="report.html" class="nav-btn "><span class="step-num">4</span> Звіт та PDF</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        
+<div class="card">
+    <h1>Сторінка 2. Практичні завдання (5 завдань)</h1>
+    <p>Проаналізуйте наведені фрагменти програм мовою Python і запишіть відповідь. Кожне правильно виконане завдання оцінюється у <strong>3 бали</strong> (максимум <strong>15 балів</strong> за розділ).</p>
+
+    <!-- Завдання 1 -->
+    <div class="task-card">
+        <div class="task-header">
+            <span class="task-badge">Завдання 1 • Лінійний алгоритм та арифметика</span>
+            <span class="task-points">3 бали</span>
+        </div>
+        <p>Яке число буде виведено на екран після виконання програми?</p>
+        <pre class="code-block">a = 15
+b = 4
+print(a // b + a % b)</pre>
+        <div class="task-input-row">
+            <input type="text" id="input-p1" placeholder="Введіть число...">
+            <button type="button" id="btn-p1" class="btn btn-primary">Перевірити</button>
+            <button type="button" id="hint-btn-p1" class="btn btn-outline btn-sm">Підказка</button>
+        </div>
+        <div id="hint-p1" class="hint-text">Оператор <code>//</code> виконує ділення націло, а оператор <code>%</code> знаходить остачу від ділення 15 на 4.</div>
+        <div id="fb-p1" class="feedback-msg"></div>
+    </div>
+
+    <!-- Завдання 2 -->
+    <div class="task-card">
+        <div class="task-header">
+            <span class="task-badge">Завдання 2 • Алгоритм із розгалуженням</span>
+            <span class="task-points">3 бали</span>
+        </div>
+        <p>Визначте значення змінної <code>y</code>, яке виведе програма:</p>
+        <pre class="code-block">x = 12
+if x % 2 == 0 and x > 10:
+    y = x * 2
+else:
+    y = x + 5
+print(y)</pre>
+        <div class="task-input-row">
+            <input type="text" id="input-p2" placeholder="Введіть значення y...">
+            <button type="button" id="btn-p2" class="btn btn-primary">Перевірити</button>
+            <button type="button" id="hint-btn-p2" class="btn btn-outline btn-sm">Підказка</button>
+        </div>
+        <div id="hint-p2" class="hint-text">Перевірте, чи є число 12 парним (<code>12 % 2 == 0</code>) та чи більше воно за 10. Якщо обидві умови істинні — обчисліть <code>x * 2</code>.</div>
+        <div id="fb-p2" class="feedback-msg"></div>
+    </div>
+
+    <!-- Завдання 3 -->
+    <div class="task-card">
+        <div class="task-header">
+            <span class="task-badge">Завдання 3 • Цикл з лічильником (for)</span>
+            <span class="task-points">3 бали</span>
+        </div>
+        <p>Яке значення змінної <code>s</code> буде виведено після завершення циклу?</p>
+        <pre class="code-block">s = 0
+for i in range(1, 6):
+    s = s + i
+print(s)</pre>
+        <div class="task-input-row">
+            <input type="text" id="input-p3" placeholder="Введіть результат...">
+            <button type="button" id="btn-p3" class="btn btn-primary">Перевірити</button>
+            <button type="button" id="hint-btn-p3" class="btn btn-outline btn-sm">Підказка</button>
+        </div>
+        <div id="hint-p3" class="hint-text">Функція <code>range(1, 6)</code> перебирає цілі числа від 1 до 5 включно.</div>
+        <div id="fb-p3" class="feedback-msg"></div>
+    </div>
+
+    <!-- Завдання 4 -->
+    <div class="task-card">
+        <div class="task-header">
+            <span class="task-badge">Завдання 4 • Цикл з передумовою (while)</span>
+            <span class="task-points">3 бали</span>
+        </div>
+        <p>Скільки разів виконається тіло циклу (яке значення змінної <code>k</code> виведе програма)?</p>
+        <pre class="code-block">n = 32
+k = 0
+while n > 2:
+    n = n // 2
+    k = k + 1
+print(k)</pre>
+        <div class="task-input-row">
+            <input type="text" id="input-p4" placeholder="Введіть значення k...">
+            <button type="button" id="btn-p4" class="btn btn-primary">Перевірити</button>
+            <button type="button" id="hint-btn-p4" class="btn btn-outline btn-sm">Підказка</button>
+        </div>
+        <div id="hint-p4" class="hint-text">На кожному кроці <code>n</code> ділиться на 2, доки <code>n &gt; 2</code>. Порахуйте кількість кроків від 32 до 2.</div>
+        <div id="fb-p4" class="feedback-msg"></div>
+    </div>
+
+    <!-- Завдання 5 -->
+    <div class="task-card">
+        <div class="task-header">
+            <span class="task-badge">Завдання 5 • Складання умови в програмі</span>
+            <span class="task-points">3 бали</span>
+        </div>
+        <p>Допишіть логічний вираз замість трикрапки <code>...</code>, щоб програма перевіряла, чи ділиться число <code>x</code> на <strong>5</strong> без остачі:</p>
+        <pre class="code-block">x = int(input())
+if ... :
+    print("Кратне 5")</pre>
+        <div class="task-input-row">
+            <input type="text" id="input-p5" placeholder="Наприклад: x % 5 == 0">
+            <button type="button" id="btn-p5" class="btn btn-primary">Перевірити</button>
+            <button type="button" id="hint-btn-p5" class="btn btn-outline btn-sm">Підказка</button>
+        </div>
+        <div id="hint-p5" class="hint-text">Остача від ділення <code>x</code> на 5 записується як <code>x % 5</code>, а перевірка на рівність нулю — <code>== 0</code>.</div>
+        <div id="fb-p5" class="feedback-msg"></div>
+    </div>
+
+    <div class="page-footer-nav">
+        <a href="index.html" class="btn btn-outline">← Назад: ПІБ та клас</a>
+        <a href="quiz.html" class="btn btn-accent">Далі: Тести (16 питань) →</a>
+    </div>
+</div>
+
+    </main>
+
+    <footer class="site-footer">
+        Інформатика 8 клас • Підсумкова робота з теми «Алгоритми та програми» (Python) • 36 балів = 12 шкільних балів
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            initHeaderAndTimer(2);
+            initPracticePage();
+        });
+    </script>
+</body>
+</html>
