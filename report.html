@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Звіт та PDF — Підсумкова робота (Python, 8 клас)</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
+</head>
+<body>
+    <header class="top-bar">
+        <div class="top-bar-inner">
+            <div class="brand">
+                <span class="brand-badge">8 КЛАС • PYTHON</span>
+                <span class="brand-title">Об’єкти, віджети, списки та глобальні змінні</span>
+            </div>
+            <div class="status-widgets">
+                <div class="status-pill" title="Учень">
+                    <span>Учень:</span>
+                    <strong id="header-student-info">Не вказано</strong>
+                </div>
+                <div class="status-pill" title="Набрані бали">
+                    <span>Результат:</span>
+                    <strong id="header-score-info">0 / 36 б. (0 / 12)</strong>
+                </div>
+                <div class="status-pill timer-pill" title="Час роботи">
+                    <span>Час:</span>
+                    <span id="header-timer">00:00</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav class="nav-bar" aria-label="Навігація по сторінках">
+        <div class="nav-steps">
+            <a href="index.html" class="nav-btn "><span class="step-num">1</span> ПІБ учня та клас</a>
+            <a href="practice.html" class="nav-btn "><span class="step-num">2</span> Практичні завдання (5)</a>
+            <a href="quiz.html" class="nav-btn "><span class="step-num">3</span> Тести (16 питань)</a>
+            <a href="report.html" class="nav-btn active"><span class="step-num">4</span> Звіт та PDF</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        
+<div class="card">
+    <div id="report-printable-area" class="report-sheet">
+        <div class="report-header">
+            <span class="brand-badge">ПІДСУМКОВИЙ ЗВІТ • 8 КЛАС</span>
+            <h1 style="border:none; margin-top:0.65rem; margin-bottom:0.25rem;">Результат підсумкової роботи з інформатики</h1>
+            <p style="color: var(--text-muted); margin-bottom:0;">Теми: Об’єкти, властивості та методи • Текстові поля • Написи та зображення • Списки • Перемикачі • Глобальні змінні</p>
+        </div>
+
+        <table class="ref-table" style="margin-bottom: 1.5rem;">
+            <tbody>
+                <tr>
+                    <th style="width: 36%;">Прізвище та ім'я учня:</th>
+                    <td><strong id="rep-student-name">—</strong></td>
+                </tr>
+                <tr>
+                    <th>Клас:</th>
+                    <td><strong id="rep-student-class">—</strong></td>
+                </tr>
+                <tr>
+                    <th>Дата виконання:</th>
+                    <td id="rep-date">—</td>
+                </tr>
+                <tr>
+                    <th>Витрачений час:</th>
+                    <td><strong id="rep-time">00:00</strong></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="report-grid">
+            <div class="stat-card">
+                <div class="stat-value" id="rep-practice-score">0 / 15</div>
+                <div class="stat-label">Практичні завдання (5 шт.)</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="rep-quiz-score">0 / 21</div>
+                <div class="stat-label">Тестові завдання (16 шт.)</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="rep-total-score">0 / 36</div>
+                <div class="stat-label">Загальна кількість балів</div>
+            </div>
+            <div class="stat-card grade-highlight">
+                <div class="stat-value" id="rep-school-grade">0 / 12</div>
+                <div class="stat-label">Шкільна оцінка (12-бальна шкала)</div>
+            </div>
+        </div>
+
+        <h3 style="margin-top: 1.5rem;">Деталізація практичної частини (15 балів)</h3>
+        <table class="ref-table">
+            <thead>
+                <tr>
+                    <th>Практичне завдання</th>
+                    <th>Відповідь учня</th>
+                    <th>Статус</th>
+                    <th>Бали</th>
+                </tr>
+            </thead>
+            <tbody id="rep-practice-tbody"></tbody>
+        </table>
+
+        <h3 style="margin-top: 1.5rem;">Деталізація тестової частини (21 бал)</h3>
+        <table class="ref-table">
+            <thead>
+                <tr>
+                    <th>Розділ тесту</th>
+                    <th>Стан</th>
+                    <th>Бали</th>
+                </tr>
+            </thead>
+            <tbody id="rep-quiz-tbody"></tbody>
+        </table>
+
+        <p style="font-size: 0.88rem; color: var(--text-muted); margin-top: 1.25rem;">
+            * Шкала переведення: максимальна сума 36 балів відповідає 12 шкільним балам (оцінка обчислюється пропорційно: round(бали / 36 × 12)).
+        </p>
+    </div>
+
+    <div class="page-footer-nav no-print">
+        <a href="quiz.html" class="btn btn-outline">← Назад: Тести</a>
+        <div style="display: flex; gap: 0.85rem; flex-wrap: wrap;">
+            <button type="button" id="download-pdf-btn" class="btn btn-accent">Завантажити звіт у PDF</button>
+            <button type="button" class="btn btn-outline" onclick="resetAllProgress()">Почати роботу заново</button>
+        </div>
+    </div>
+</div>
+
+    </main>
+
+    <footer class="site-footer">
+        Інформатика 8 клас • Підсумкова робота (Python) • 36 балів = 12 шкільних балів
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            initHeaderAndTimer(4);
+            initReportPage();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Практичні завдання (5) — Підсумкова робота (Python, 8 клас)</title>
+    <link rel="stylesheet" href="styles.css">
+    
+</head>
+<body>
+    <header class="top-bar">
+        <div class="top-bar-inner">
+            <div class="brand">
+                <span class="brand-badge">8 КЛАС • PYTHON</span>
+                <span class="brand-title">Об’єкти, віджети, списки та глобальні змінні</span>
+            </div>
+            <div class="status-widgets">
+                <div class="status-pill" title="Учень">
+                    <span>Учень:</span>
+                    <strong id="header-student-info">Не вказано</strong>
+                </div>
+                <div class="status-pill" title="Набрані бали">
+                    <span>Результат:</span>
+                    <strong id="header-score-info">0 / 36 б. (0 / 12)</strong>
+                </div>
+                <div class="status-pill timer-pill" title="Час роботи">
+                    <span>Час:</span>
+                    <span id="header-timer">00:00</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav class="nav-bar" aria-label="Навігація по сторінках">
+        <div class="nav-steps">
+            <a href="index.html" class="nav-btn "><span class="step-num">1</span> ПІБ учня та клас</a>
+            <a href="practice.html" class="nav-btn active"><span class="step-num">2</span> Практичні завдання (5)</a>
+            <a href="quiz.html" class="nav-btn "><span class="step-num">3</span> Тести (16 питань)</a>
+            <a href="report.html" class="nav-btn "><span class="step-num">4</span> Звіт та PDF</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        
+<div class="card">
+    <h1>Сторінка 2. Практичні завдання (5 завдань)</h1>
+    <p>Виконайте 5 практичних завдань із теми роботи зі списками, об’єктами та їхніми властивостями/методами, текстовими полями, написами, зображеннями, перемикачами та глобальними змінними. Кожне завдання — <strong>3 бали</strong> (разом <strong>15 балів</strong>).</p>
+
+    <!-- Завдання 1 -->
+    <div class="task-card">
+        <div class="task-header">
+            <span class="task-badge">Завдання 1 • Списки: індексація та довжина</span>
+            <span class="task-points">3 бали</span>
+        </div>
+        <p>Який рядок виведе програма на екран?</p>
+        <pre class="code-block">items = ["мітка", "поле", "кнопка", "перемикач"]
+print(items[1], len(items))</pre>
+        <div class="task-input-row">
+            <input type="text" id="input-p1" placeholder="Наприклад: слово число">
+            <button type="button" id="btn-p1" class="btn btn-primary">Перевірити</button>
+            <button type="button" id="hint-btn-p1" class="btn btn-outline btn-sm">Підказка</button>
+        </div>
+        <div id="hint-p1" class="hint-text">Елемент з індексом <code>1</code> у списку — це другий елемент. Функція <code>len(items)</code> повертає загальну кількість елементів у списку.</div>
+        <div id="fb-p1" class="feedback-msg"></div>
+    </div>
+
+    <!-- Завдання 2 -->
+    <div class="task-card">
+        <div class="task-header">
+            <span class="task-badge">Завдання 2 • Текстові поля та методи</span>
+            <span class="task-points">3 бали</span>
+        </div>
+        <p>У програмі створено текстове поле <code>entry</code>. Запишіть вираз, який зчитує текст з поля <code>entry</code> (метод <code>get()</code>) і видаляє зайві пробіли на початку та в кінці отриманого рядка (метод <code>strip()</code>):</p>
+        <div class="task-input-row">
+            <input type="text" id="input-p2" placeholder="Наприклад: entry.get().strip()">
+            <button type="button" id="btn-p2" class="btn btn-primary">Перевірити</button>
+            <button type="button" id="hint-btn-p2" class="btn btn-outline btn-sm">Підказка</button>
+        </div>
+        <div id="hint-p2" class="hint-text">Послідовно викличте метод <code>get()</code> для <code>entry</code>, а до результату застосуйте <code>strip()</code>.</div>
+        <div id="fb-p2" class="feedback-msg"></div>
+    </div>
+
+    <!-- Завдання 3 -->
+    <div class="task-card">
+        <div class="task-header">
+            <span class="task-badge">Завдання 3 • Глобальні змінні</span>
+            <span class="task-points">3 бали</span>
+        </div>
+        <p>Яке число виведе програма після виконання наведеного коду?</p>
+        <pre class="code-block">score = 10
+
+def add_bonus():
+    global score
+    score = score + 5
+
+add_bonus()
+print(score)</pre>
+        <div class="task-input-row">
+            <input type="text" id="input-p3" placeholder="Введіть значення score...">
+            <button type="button" id="btn-p3" class="btn btn-primary">Перевірити</button>
+            <button type="button" id="hint-btn-p3" class="btn btn-outline btn-sm">Підказка</button>
+        </div>
+        <div id="hint-p3" class="hint-text">Завдяки <code>global score</code> зміна <code>score = score + 5</code> всередині функції оновлює глобальну змінну.</div>
+        <div id="fb-p3" class="feedback-msg"></div>
+    </div>
+
+    <!-- Завдання 4 -->
+    <div class="task-card">
+        <div class="task-header">
+            <span class="task-badge">Завдання 4 • Написи та властивості об’єкта</span>
+            <span class="task-points">3 бали</span>
+        </div>
+        <p>Дано об’єкт-напис <code>label</code>. Запишіть інструкцію, яка змінює його властивість <code>text</code> на рядок <code>"Готово"</code> (використайте звернення через квадратні дужки <code>label["text"] = ...</code> або метод <code>label.config(text=...)</code>):</p>
+        <div class="task-input-row">
+            <input type="text" id="input-p4" placeholder='Наприклад: label["text"] = "Готово"'>
+            <button type="button" id="btn-p4" class="btn btn-primary">Перевірити</button>
+            <button type="button" id="hint-btn-p4" class="btn btn-outline btn-sm">Підказка</button>
+        </div>
+        <div id="hint-p4" class="hint-text">Вкажіть назву об’єкта <code>label</code>, властивість <code>"text"</code> та нове текстове значення в лапках.</div>
+        <div id="fb-p4" class="feedback-msg"></div>
+    </div>
+
+    <!-- Завдання 5 -->
+    <div class="task-card">
+        <div class="task-header">
+            <span class="task-badge">Завдання 5 • Перемикачі та списки</span>
+            <span class="task-points">3 бали</span>
+        </div>
+        <p>Змінна перемикача <code>choice</code> зберігає індекс обраного режиму (<code>2</code>). Який рядок виведе програма?</p>
+        <pre class="code-block">modes = ["Легкий", "Середній", "Складний"]
+choice = 2
+print(modes[choice])</pre>
+        <div class="task-input-row">
+            <input type="text" id="input-p5" placeholder="Введіть назву режиму...">
+            <button type="button" id="btn-p5" class="btn btn-primary">Перевірити</button>
+            <button type="button" id="hint-btn-p5" class="btn btn-outline btn-sm">Підказка</button>
+        </div>
+        <div id="hint-p5" class="hint-text">Підставте значення <code>choice = 2</code> у вираз <code>modes[2]</code> та визначте елемент списку з індексом 2.</div>
+        <div id="fb-p5" class="feedback-msg"></div>
+    </div>
+
+    <div class="page-footer-nav">
+        <a href="index.html" class="btn btn-outline">← Назад: ПІБ та клас</a>
+        <a href="quiz.html" class="btn btn-accent">Далі: Тести (16 питань) →</a>
+    </div>
+</div>
+
+    </main>
+
+    <footer class="site-footer">
+        Інформатика 8 клас • Підсумкова робота (Python) • 36 балів = 12 шкільних балів
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            initHeaderAndTimer(2);
+            initPracticePage();
+        });
+    </script>
+</body>
+</html>
